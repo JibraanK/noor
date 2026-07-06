@@ -31,6 +31,10 @@ body {
 #sky {
   position: fixed;
   inset: 0;
+  width: 100%;   /* pin CSS size to the viewport; the attribute size is
+                    viewport × devicePixelRatio, and without this the canvas
+                    renders oversized, offsetting every particle down-right */
+  height: 100%;
   z-index: 0;
   pointer-events: none;
 }
