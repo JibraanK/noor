@@ -1,0 +1,30 @@
+[
+  {
+    "surah": 1,
+    "name_arabic": "الفاتحة",
+    "name_simple": "Al-Fatihah",
+    "name_translated": "The Opener",
+    "verses_count": 7
+  },
+  {
+    "surah": 91,
+    "name_arabic": "الشمس",
+    "name_simple": "Ash-Shams",
+    "name_translated": "The Sun",
+    "verses_count": 15
+  },
+  {
+    "surah": 93,
+    "name_arabic": "الضحى",
+    "name_simple": "Ad-Duhaa",
+    "name_translated": "The Morning Hours",
+    "verses_count": 11
+  },
+  {
+    "surah": 112,
+    "name_arabic": "الإخلاص",
+    "name_simple": "Al-Ikhlas",
+    "name_translated": "The Sincerity",
+    "verses_count": 4
+  }
+]

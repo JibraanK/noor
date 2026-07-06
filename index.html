@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Noor — a living Quran reader, powered by QUL</title>
+  <meta name="description" content="Word-by-word Quran reader with recitation-synced highlighting, built on the Quranic Universal Library's segmented recitation data." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='38' fill='none' stroke='%23d4af37' stroke-width='6'/%3E%3Ccircle cx='50' cy='50' r='12' fill='%23d4af37'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <canvas id="sky"></canvas>
+
+  <header class="top">
+    <div class="brand">
+      <span class="brand-ar">نُور</span>
+      <span class="brand-en">Noor <em>· a living Quran reader</em></span>
+    </div>
+    <nav class="controls">
+      <select id="surah-picker" aria-label="Choose surah"></select>
+      <div class="mode-switch" role="tablist" aria-label="Reading mode">
+        <button data-mode="read" class="on" role="tab">Read</button>
+        <button data-mode="follow" role="tab">Hifz · Follow</button>
+        <button data-mode="recall" role="tab">Hifz · Recall</button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="stage">
+    <div class="surah-title">
+      <h1 id="surah-name-ar"></h1>
+      <p id="surah-name-en"></p>
+    </div>
+    <p id="bismillah" class="bismillah" hidden>بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ</p>
+    <div id="verses" dir="rtl" lang="ar"></div>
+    <p id="recall-hint" class="recall-hint" hidden>Recite from memory — tap a word to peek. <span id="peeks">0 peeks</span></p>
+  </main>
+
+  <div class="dock">
+    <button id="play" class="play" aria-label="Play">
+      <svg id="icon-play" viewBox="0 0 24 24" width="26" height="26"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>
+      <svg id="icon-pause" viewBox="0 0 24 24" width="26" height="26" hidden><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+    </button>
+    <div class="dock-info">
+      <div class="wordbar">
+        <span id="w-translation">Press play — every word lights up as it's recited.</span>
+        <span id="w-transliteration"></span>
+      </div>
+      <div class="progress"><div id="progress-fill"></div></div>
+    </div>
+    <div class="dock-side">
+      <span id="ayah-counter"></span>
+      <button id="speed" aria-label="Playback speed">1×</button>
+    </div>
+  </div>
+
+  <footer class="credits">
+    Recitation: Mishary Rashid Alafasy · Word timing, script &amp; fonts from the
+    <a href="https://qul.tarteel.ai" target="_blank" rel="noopener">Quranic Universal Library</a> by Tarteel
+  </footer>
+
+  <script src="js/particles.js"></script>
+  <script src="js/reader.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
