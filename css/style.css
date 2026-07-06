@@ -222,6 +222,18 @@ body[data-mode='follow'] .w.veiled.read { filter: blur(0); opacity: 1; }
 
 .dock-info { flex: 1; min-width: 0; }
 
+.ayahbar {
+  font-size: 13px;
+  font-style: italic;
+  color: rgba(242, 234, 214, 0.55);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 5px;
+}
+.ayahbar:has(#a-translation:empty),
+.ayahbar:has(#a-translation[hidden]) { display: none; }
+
 .wordbar {
   display: flex;
   align-items: baseline;

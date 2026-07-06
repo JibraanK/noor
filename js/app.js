@@ -26,6 +26,8 @@
     },
     onAyah(idx, total) {
       $('#ayah-counter').textContent = `Ayah ${idx + 1} / ${total}`;
+      $('#a-translation').textContent =
+        mode === 'recall' ? '' : reader.surah?.ayahs[idx]?.translation ?? '';
     },
     onProgress(p) {
       $('#progress-fill').style.width = `${(p * 100).toFixed(2)}%`;
@@ -56,6 +58,12 @@
       $('#peeks').textContent = '0 peeks';
       $('#w-translation').textContent = 'Recall mode — the words stay hidden while you recite.';
       $('#w-transliteration').textContent = '';
+      $('#a-translation').textContent = '';
+    } else {
+      $('#a-translation').textContent = reader.surah?.ayahs[reader.ayahIdx]?.translation ?? '';
+      if ($('#w-translation').textContent.startsWith('Recall mode')) {
+        $('#w-translation').textContent = "Press play — every word lights up as it's recited.";
+      }
     }
   }
 

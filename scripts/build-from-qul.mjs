@@ -5,9 +5,13 @@
 //                              segments = [[word_number, start_ms, end_ms], ...]
 //   - qpc-hafs-word-by-word.json  word-by-word script, keyed "surah:ayah:word"
 //
-// Word-level English glosses and transliterations are merged positionally from the
-// existing bundles (produced by fetch-data.mjs) until a QUL word-by-word translation
-// export is added to qul-exports/. Audio is downloaded from QUL's audio CDN.
+//   - colored-english-wbw-translation.json  word glosses, keyed "surah:ayah:word"
+//     (optional; falls back to glosses already in the bundles)
+//   - en-sahih-international-simple.json  ayah translations, keyed "surah:ayah"
+//     (optional)
+//
+// Transliterations are merged positionally from the existing bundles (produced by
+// fetch-data.mjs). Audio is downloaded from QUL's audio CDN.
 //
 // Usage: node scripts/build-from-qul.mjs
 
@@ -25,7 +29,19 @@ if (!recitationFile) throw new Error('No ayah-recitation-*.json found in qul-exp
 const recitation = JSON.parse(await readFile(path.join(exportsDir, recitationFile), 'utf8'));
 const script = JSON.parse(await readFile(path.join(exportsDir, 'qpc-hafs-word-by-word.json'), 'utf8'));
 
+async function loadOptional(name) {
+  try {
+    return JSON.parse(await readFile(path.join(exportsDir, name), 'utf8'));
+  } catch {
+    console.warn(`  (${name} not found in qul-exports/ — skipping)`);
+    return null;
+  }
+}
+const wordGlosses = await loadOptional('colored-english-wbw-translation.json');
+const ayahTranslations = await loadOptional('en-sahih-international-simple.json');
+
 const AYAH_MARKER = /^[٠-٩]+$/; // ayah-number glyphs like ٧
+const stripHtml = (html) => html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 
 for (const surahNum of FEATURED) {
   const old = JSON.parse(await readFile(path.join(root, 'data', `surah_${surahNum}.json`), 'utf8'));
@@ -44,11 +60,14 @@ for (const surahNum of FEATURED) {
     if (words.length !== ayah.words.length) {
       console.warn(`  ⚠ ${key}: word count ${words.length} (QUL) vs ${ayah.words.length} (existing) — glosses may misalign`);
     }
-    // keep glosses/transliterations from the existing bundle, positionally
+    // glosses from QUL's word-by-word translation; transliterations (and gloss
+    // fallback) merged positionally from the existing bundle
     words.forEach((word, i) => {
-      word.translation = ayah.words[i]?.translation ?? null;
+      const official = word.type === 'word' ? wordGlosses?.[`${key}:${i + 1}`] : null;
+      word.translation = official ? stripHtml(official) : ayah.words[i]?.translation ?? null;
       word.transliteration = ayah.words[i]?.transliteration ?? null;
     });
+    if (ayahTranslations?.[key]?.t) ayah.translation = ayahTranslations[key].t;
 
     // official QUL segments + audio from QUL's CDN
     ayah.words = words;
