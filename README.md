@@ -29,7 +29,7 @@ Each triplet is `[word_number, start_ms, end_ms]`. That one dataset makes an ent
 | Typography | [QPC Hafs font](https://qul.tarteel.ai/resources/font/245) from QUL's font collection |
 | Surah names & metadata | [Metadata exports](https://qul.tarteel.ai/resources/metadata) |
 
-This repo bundles pre-fetched data for four surahs (Al-Fatiha, Ash-Shams, Ad-Duha, Al-Ikhlas) so the demo runs fully offline. [`scripts/fetch-data.mjs`](scripts/fetch-data.mjs) assembles the bundles — the format mirrors QUL's ayah-by-ayah segmented recitation export, so a full QUL download (free account) drops in without touching app code. Recitation audio is Mishary Rashid Alafasy.
+This repo bundles data for four surahs (Al-Fatiha, Ash-Shams, Ad-Duha, Al-Ikhlas) so the demo runs fully offline. The bundles are built from **official QUL exports** — the segmented recitation JSON and word-by-word QPC Hafs script, with audio from QUL's CDN — by [`scripts/build-from-qul.mjs`](scripts/build-from-qul.mjs): create a free account at [qul.tarteel.ai](https://qul.tarteel.ai), download those two resources, unzip into `qul-exports/`, and run it. No account yet? [`scripts/fetch-data.mjs`](scripts/fetch-data.mjs) assembles equivalent bundles from the QUL ecosystem's public quran.com API. Recitation is Mishary Rashid Alafasy.
 
 ## Run it
 
@@ -73,7 +73,7 @@ That's it. QUL did the hard part years ago; the app is styling.
 Hackathon-sized extensions, all powered by data QUL already publishes:
 
 - **Reciter duet** — load two reciters' segments and race their highlights side by side.
-- **Tajweed glow** — color the highlight using QUL's tajweed-annotated script.
+- **Tajweed glow** — QUL's tajweed word script wraps letters in `<rule class=ham_wasl>…</rule>` spans; color them and the highlight teaches tajweed as it plays.
 - **Mushaf mode** — render true page layouts with QUL's [mushaf layout](https://qul.tarteel.ai/resources/mushaf-layout) data and per-page QCF fonts.
 - **Hifz streaks** — persist Recall-mode peek counts per surah; add spaced repetition.
 - **Theme walk** — jump between related ayahs using QUL's similar-ayahs and topics datasets.
